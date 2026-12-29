@@ -316,6 +316,7 @@ faqItems.forEach(item => {
   const prevBtn = document.getElementById('videoPrevBtn');
   const nextBtn = document.getElementById('videoNextBtn');
   const dotsContainer = document.getElementById('videoCarouselDots');
+  const captionEl = document.getElementById('videoActiveCaption'); // Grab caption element
   
   if (!track) return;
   
@@ -342,21 +343,21 @@ faqItems.forEach(item => {
     slides.forEach((slide, idx) => {
       let offset = idx - currentIndex;
       
-      // Wrap around logic for circular carousel
+      // Circular wrap
       if (offset > totalSlides / 2) offset -= totalSlides;
       if (offset < -totalSlides / 2) offset += totalSlides;
 
       const absOffset = Math.abs(offset);
 
       if (absOffset === 0) {
-        // Active Center Slide
+        // Center Active Slide
         slide.style.transform = `translateX(0px) translateZ(80px) rotateY(0deg) scale(1)`;
         slide.style.opacity = '1';
         slide.style.zIndex = '10';
         slide.style.visibility = 'visible';
         slide.style.pointerEvents = 'auto';
       } else if (absOffset === 1) {
-        // Flanking Side Slides
+        // Flanking Slides
         const direction = offset > 0 ? 1 : -1;
         slide.style.transform = `translateX(${direction * 65}%) translateZ(-90px) rotateY(${direction * -18}deg) scale(0.88)`;
         slide.style.opacity = '0.55';
@@ -364,7 +365,7 @@ faqItems.forEach(item => {
         slide.style.visibility = 'visible';
         slide.style.pointerEvents = 'auto';
       } else {
-        // Hidden Offscreen Slides
+        // Offscreen Slides
         slide.style.transform = `translateX(0px) translateZ(-200px) scale(0.6)`;
         slide.style.opacity = '0';
         slide.style.zIndex = '1';
@@ -377,6 +378,15 @@ faqItems.forEach(item => {
     dots.forEach((dot, idx) => {
       dot.classList.toggle('active', idx === currentIndex);
     });
+
+    // Update Caption Outside Carousel
+    if (captionEl && slides[currentIndex]) {
+      captionEl.classList.add('fade');
+      setTimeout(() => {
+        captionEl.textContent = slides[currentIndex].dataset.title || '';
+        captionEl.classList.remove('fade');
+      }, 150);
+    }
   }
 
   function goToSlide(index) {
@@ -385,12 +395,9 @@ faqItems.forEach(item => {
     updateCarousel();
   }
 
-  // Click side slides to bring to front
   slides.forEach((slide, idx) => {
-    slide.addEventListener('click', (e) => {
-      // Don't change slide if clicking video play controls on the active slide
-      if (idx === currentIndex) return;
-      goToSlide(idx);
+    slide.addEventListener('click', () => {
+      if (idx !== currentIndex) goToSlide(idx);
     });
   });
 
