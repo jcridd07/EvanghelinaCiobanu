@@ -178,39 +178,70 @@
       </div>
     </section>
     
-            <!-- Teaching -->
+          <!-- Teaching -->
             <section class="section teaching" id="teaching">
               <div class="container">
                 <div class="section-header">
                   <p class="section-eyebrow">Teaching</p>
                   <h2>Book a lesson</h2>
                   <p class="section-intro">Personalized cello instruction for students of every age and level, available in-person and online.</p>
+                  
+                  <!-- Billing Toggle Switch -->
+                  <div class="pricing-toggle-wrapper">
+                    <span class="toggle-label per-lesson active">Single Lessons</span>
+                    <button type="button" class="pricing-toggle" id="pricingToggle" aria-label="Toggle pricing frequency" aria-pressed="false">
+                      <span class="toggle-thumb"></span>
+                    </button>
+                    <span class="toggle-label monthly">Monthly Plans <span class="discount-badge">Save $20/mo</span></span>
+                  </div>
                 </div>
-
-                  <div class="teaching-grid">
-                    <!-- 30 Minutes Card -->
-                    <div class="teaching-card card-30min">
-                      <div class="teaching-card-content">
-                        <h3>30 Minutes</h3>
-                        <p class="teaching-price">$60 <span>/ lesson</span></p>
-                        <p>Bite-sized sessions designed to match younger attention spans and build strong foundational technique.</p>
-                        <a href="#contact" class="btn btn-primary">Book 30-Min Lesson</a>
+            
+                <div class="teaching-grid">
+                  <!-- 30 Minutes Card -->
+                  <div class="teaching-card card-30min">
+                    <div class="teaching-card-content">
+                      <h3>30 Minutes</h3>
+                      <div class="pricing-box">
+                        <!-- Single Lesson Price -->
+                        <div class="price-view single-price show">
+                          <p class="teaching-price">$60 <span>/ lesson</span></p>
+                          <p class="pricing-sub">Pay-as-you-go flexibility</p>
+                        </div>
+                        <!-- Monthly Plan Price ($220/mo) -->
+                        <div class="price-view monthly-price">
+                          <p class="teaching-price">$220 <span>/ month</span></p>
+                          <p class="pricing-sub">4 lessons · $55 / session</p>
+                        </div>
                       </div>
+                      <p>Bite-sized sessions designed to match younger attention spans and build strong foundational technique.</p>
+                      <a href="#contact" class="btn btn-primary">Book 30-Min Lesson</a>
                     </div>
-
-                    <!-- 60 Minutes Card -->
-                    <div class="teaching-card card-60min">
-                      <div class="teaching-card-content">
-                        <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); font-weight: 600; margin-bottom: 0.25rem;">Recommended</span>
-                        <h3>60 Minutes</h3>
-                        <p class="teaching-price">$90 <span>/ lesson</span></p>
-                        <p>Comprehensive, in-depth study covering broader repertoire, musicality, and complete technical mastery.</p>
-                        <a href="#contact" class="btn btn-primary">Book 1-Hour Lesson</a>
-                      </div>
-                    </div>
-                  </div> <!-- closes teaching-grid -->
-                </div>   <!-- closes container -->
-            </section>
+                  </div>
+      
+            <!-- 60 Minutes Card -->
+            <div class="teaching-card card-60min">
+              <div class="teaching-card-content">
+                <span class="recommended-badge">Recommended</span>
+                <h3>60 Minutes</h3>
+                <div class="pricing-box">
+                  <!-- Single Lesson Price -->
+                  <div class="price-view single-price show">
+                    <p class="teaching-price">$90 <span>/ lesson</span></p>
+                    <p class="pricing-sub">Pay-as-you-go flexibility</p>
+                  </div>
+                  <!-- Monthly Plan Price ($340/mo) -->
+                  <div class="price-view monthly-price">
+                    <p class="teaching-price">$340 <span>/ month</span></p>
+                    <p class="pricing-sub">4 lessons · $85 / session</p>
+                  </div>
+                </div>
+                <p>Comprehensive, in-depth study covering broader repertoire, musicality, and complete technical mastery.</p>
+                <a href="#contact" class="btn btn-primary">Book 1-Hour Lesson</a>
+              </div>
+            </div>
+          </div> <!-- closes teaching-grid -->
+        </div> <!-- closes container -->
+      </section>
     
     <!-- Teaching FAQ -->
     <section class="section studio-faq" id="faq">
