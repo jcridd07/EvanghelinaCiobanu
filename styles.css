@@ -1266,33 +1266,43 @@ p:last-child {
   color: #ffffff;
 }
 
-/* ===== Video 3D Carousel Specifics ===== */
+/* ===== Video Carousel Wrapper & Slide ===== */
 .video-carousel-container .carousel-track-wrapper {
-  height: min(78vh, 640px);
-  min-height: 520px;
+  height: min(75vh, 600px);
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1200px;
 }
 
 .video-slide {
-  width: clamp(280px, 32vw, 360px);
+  position: absolute;
+  width: clamp(240px, 26vw, 320px);
+  aspect-ratio: 9 / 16;
   height: auto;
-  max-height: 96%;
-  background: var(--color-white);
+  background: #000;
   border: 1px solid var(--color-border);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
   padding: 0;
   overflow: hidden;
   border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+              opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform, opacity;
 }
 
 .video-slide-inner {
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
 }
 
 .video-slide-inner .video-responsive-wrapper {
-  border-radius: 14px 14px 0 0;
+  width: 100%;
+  height: 100%;
 }
 
 .video-slide-inner video {
@@ -1302,20 +1312,24 @@ p:last-child {
   display: block;
 }
 
-.video-slide .performance-meta {
-  padding: 1.1rem 1.25rem;
-  background: var(--color-white);
+/* External caption below carousel (visible on desktop and mobile) */
+.video-active-caption {
+  text-align: center;
+  margin: 1.5rem auto 0.5rem;
+  min-height: 2.2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  color: var(--color-text);
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-@media (max-width: 768px) {
-  .video-carousel-container .carousel-track-wrapper {
-    height: min(72vh, 560px);
-    min-height: 460px;
-  }
-  .video-slide {
-    width: 78vw;
-    max-width: 310px;
-  }
+.video-active-caption.fade {
+  opacity: 0;
+  transform: translateY(4px);
 }
 
 /* ===== Performance Media Showcase ===== */
