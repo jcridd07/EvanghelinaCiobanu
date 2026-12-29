@@ -400,3 +400,33 @@ faqItems.forEach(item => {
   // Initialize
   updateCarousel();
 })();
+
+// ==========================================
+// Pricing Toggle (Single vs Monthly)
+// ==========================================
+const pricingToggle = document.getElementById('pricingToggle');
+const singlePrices = document.querySelectorAll('.single-price');
+const monthlyPrices = document.querySelectorAll('.monthly-price');
+const labelSingle = document.querySelector('.toggle-label.per-lesson');
+const labelMonthly = document.querySelector('.toggle-label.monthly');
+
+if (pricingToggle) {
+  function setPricingMode(isMonthly) {
+    pricingToggle.classList.toggle('active', isMonthly);
+    pricingToggle.setAttribute('aria-pressed', String(isMonthly));
+    
+    if (labelSingle) labelSingle.classList.toggle('active', !isMonthly);
+    if (labelMonthly) labelMonthly.classList.toggle('active', isMonthly);
+
+    singlePrices.forEach(el => el.classList.toggle('show', !isMonthly));
+    monthlyPrices.forEach(el => el.classList.toggle('show', isMonthly));
+  }
+
+  pricingToggle.addEventListener('click', () => {
+    const isMonthly = !pricingToggle.classList.contains('active');
+    setPricingMode(isMonthly);
+  });
+
+  if (labelSingle) labelSingle.addEventListener('click', () => setPricingMode(false));
+  if (labelMonthly) labelMonthly.addEventListener('click', () => setPricingMode(true));
+}
